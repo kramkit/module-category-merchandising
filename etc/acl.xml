@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Catalog::catalog">
+                    <resource id="Magento_Catalog::catalog_inventory">
+                        <resource id="KramKit_CategoryMerchandising::preview" title="Preview Category Merchandising" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::sales" title="Rank by Store Sales" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::measure" title="Analyze Merchandising Experiments" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::operations" title="Monitor Bulk Orders across Categories" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::bulk" title="Review and Export Bulk Category Orders" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::audit" title="View Import Audit History" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::recheck" title="Request Import Rechecks" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::queue" title="Queue and Recover Bulk Category Orders" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::draft" title="Edit and Review Category Drafts" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::rules" title="Review and Manage Category Rules" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::campaign" title="View Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::design" title="Design Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::approve" title="Approve Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::schedule" title="Schedule Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::cancel" title="Cancel Pending Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::recover" title="Stop and Recover Category Campaigns" translate="title"/>
+                        <resource id="KramKit_CategoryMerchandising::publish" title="Publish and Restore Global Category Positions" translate="title"/>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

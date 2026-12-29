@@ -1,0 +1,46 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<details class="km-operations"
+         data-mage-init='{"KramKit_CategoryMerchandising/js/operations":{}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/operations')) ?>"
+         data-board-url="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+    <summary><?= $escaper->escapeHtml(__('Operations queue')) ?></summary>
+    <div class="ko-content">
+        <p class="ko-help">
+            <?= $escaper->escapeHtml(__(
+                'Review open jobs and unresolved checks across the selected store category tree.'
+            )) ?>
+            <?= $escaper->escapeHtml(__(
+                'This queue is read-only. Category links open a separate tab and preserve your board.'
+            )) ?>
+        </p>
+        <div class="ko-toolbar">
+            <label>
+                <?= $escaper->escapeHtml(__('Show')) ?>
+                <select class="admin__control-select" data-ko="kind" disabled>
+                    <option value="jobs"><?= $escaper->escapeHtml(__('Open bulk jobs')) ?></option>
+                    <option value="audits"><?= $escaper->escapeHtml(__('Unresolved audit checks')) ?></option>
+                </select>
+            </label>
+            <button class="action-secondary" type="button" data-ko="refresh" disabled>
+                <?= $escaper->escapeHtml(__('Refresh queue')) ?>
+            </button>
+        </div>
+        <p class="ko-scope" data-ko="scope"><?= $escaper->escapeHtml(__('Select an active store view above.')) ?></p>
+        <p class="ko-counts" data-ko="counts"></p>
+        <div class="message message-error" data-ko="error" role="alert" hidden></div>
+        <p class="ko-status" data-ko="status" role="status" tabindex="-1"></p>
+        <ol class="ko-items" data-ko="items"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Operations, newest first')) ?>"></ol>
+        <button class="action-secondary ko-more" type="button" data-ko="more" hidden>
+            <?= $escaper->escapeHtml(__('Load older')) ?>
+        </button>
+        <p class="ko-help ko-footnote">
+            <?= $escaper->escapeHtml(__(
+                'Counts are current at refresh time. Resolved checks and older published revisions are excluded.'
+            )) ?>
+        </p>
+    </div>
+</details>

@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_merch_change" resource="default" engine="innodb" comment="Category Position Changes">
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" identity="true" comment="Change ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Preview Store ID"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Admin User ID"/>
+        <column xsi:type="int" name="undo_of" unsigned="true" nullable="true" comment="Restored Change ID"/>
+        <column xsi:type="int" name="draft_id" unsigned="true" nullable="true" comment="Published Draft"/>
+        <column xsi:type="int" name="draft_version" unsigned="true" nullable="true" comment="Published Draft Version"/>
+        <column xsi:type="int" name="bulk_id" unsigned="true" nullable="true" comment="Bulk Position Job"/>
+        <column xsi:type="int" name="campaign_id" unsigned="true" nullable="true" comment="Campaign ID"/>
+        <column xsi:type="int" name="rule_version" unsigned="true" nullable="true" comment="Rule Revision"/>
+        <column xsi:type="mediumtext" name="rule_before" nullable="true" comment="Previous Rule State"/>
+        <column xsi:type="mediumtext" name="rule_after" nullable="true" comment="Resulting Rule State"/>
+        <column xsi:type="text" name="review" nullable="true" comment="Review Decision and Listing Checks"/>
+        <column xsi:type="text" name="settings" nullable="false" comment="Ranking Settings"/>
+        <column xsi:type="mediumtext" name="before_positions" nullable="false" comment="Previous Product Positions"/>
+        <column xsi:type="mediumtext" name="after_positions" nullable="false" comment="Published Product Positions"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Changed At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="change_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_CHANGE_CATEGORY_ID_CHANGE_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="change_id"/>
+        </index>
+    </table>
+    <table name="kramkit_merch_draft" resource="default" engine="innodb" comment="Category Drafts">
+        <column xsi:type="int" name="draft_id" unsigned="true" nullable="false" identity="true" comment="Draft ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Preview Store ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Current Draft Version"/>
+        <column xsi:type="int" name="created_by" unsigned="true" nullable="false" comment="Original Author"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="draft_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_DRAFT_CATEGORY_ID_STORE_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="kramkit_merch_draft_version" resource="default" engine="innodb" comment="Immutable Category Draft Versions">
+        <column xsi:type="int" name="draft_id" unsigned="true" nullable="false" comment="Draft ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Draft Version"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Editor ID"/>
+        <column xsi:type="varchar" name="title" length="120" nullable="false" comment="Draft Title"/>
+        <column xsi:type="text" name="note" nullable="false" comment="Operator Note"/>
+        <column xsi:type="text" name="settings" nullable="false" comment="Ranking Settings"/>
+        <column xsi:type="mediumtext" name="snapshot" nullable="false" comment="Saved Proposal"/>
+        <column xsi:type="varchar" name="baseline" length="64" nullable="false" comment="Catalog and Listing Revision"/>
+        <column xsi:type="varchar" name="proposal" length="64" nullable="false" comment="Saved Preview Revision"/>
+        <column xsi:type="boolean" name="rebased" nullable="false" default="0" comment="Rebased onto Changed Inputs"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Saved At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="draft_id"/>
+            <column name="version"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_MERCH_DRAFT_VERSION_DRAFT_ID_FK"
+                    table="kramkit_merch_draft_version" column="draft_id" referenceTable="kramkit_merch_draft"
+                    referenceColumn="draft_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_merch_rule" resource="default" engine="innodb" comment="Current Category Rules">
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Evaluation Store"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Rule Revision"/>
+        <column xsi:type="int" name="owner_id" unsigned="true" nullable="false" comment="Approving Administrator"/>
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" comment="Latest Rule Change"/>
+        <column xsi:type="boolean" name="automatic" nullable="false" default="0" comment="Scheduled Reconciliation"/>
+        <column xsi:type="mediumtext" name="snapshot" nullable="false" comment="Definition and Assignment Ownership"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Last Change"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="category_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_RULE_AUTOMATIC_CATEGORY_ID" indexType="btree">
+            <column name="automatic"/>
+            <column name="category_id"/>
+        </index>
+    </table>
+    <table name="kramkit_merch_campaign" resource="default" engine="innodb" comment="Category Campaigns">
+        <column xsi:type="int" name="campaign_id" unsigned="true" nullable="false" identity="true" comment="Campaign ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Evaluation Store ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="varchar" name="state" length="16" nullable="false" comment="Campaign State"/>
+        <column xsi:type="datetime" name="starts_at" nullable="false" comment="Start in UTC"/>
+        <column xsi:type="datetime" name="ends_at" nullable="false" comment="Exclusive End in UTC"/>
+        <column xsi:type="datetime" name="next_run" nullable="true" comment="Next Check in UTC"/>
+        <column xsi:type="text" name="summary" nullable="false" comment="Schedule and Current Status"/>
+        <column xsi:type="mediumtext" name="snapshot" nullable="false" comment="Immutable Reviewed Decisions"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="campaign_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_CAMPAIGN_CATEGORY_ID_STARTS_AT" indexType="btree">
+            <column name="category_id"/>
+            <column name="starts_at"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_CAMPAIGN_NEXT_RUN_CAMPAIGN_ID" indexType="btree">
+            <column name="next_run"/>
+            <column name="campaign_id"/>
+        </index>
+    </table>
+    <table name="kramkit_merch_campaign_event" resource="default" engine="innodb" comment="Campaign Transitions">
+        <column xsi:type="int" name="campaign_id" unsigned="true" nullable="false" comment="Campaign ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Responsible Administrator"/>
+        <column xsi:type="varchar" name="operation" length="24" nullable="false" comment="Operation"/>
+        <column xsi:type="text" name="summary" nullable="false" comment="Status After Transition"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Recorded At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="campaign_id"/>
+            <column name="version"/>
+        </constraint>
+    </table>
+    <table name="kramkit_merch_bulk" resource="default" engine="innodb" comment="Reviewed Category Position Jobs">
+        <column xsi:type="int" name="job_id" unsigned="true" nullable="false" identity="true" comment="Job ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Preview Store ID"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Approving Administrator"/>
+        <column xsi:type="int" name="actor_id" unsigned="true" nullable="false" comment="Current Requester"/>
+        <column xsi:type="varchar" name="reason" length="300" nullable="false" comment="Publication Reason"/>
+        <column xsi:type="varchar" name="state" length="16" nullable="false" comment="Worker State"/>
+        <column xsi:type="varchar" name="revision" length="64" nullable="false" comment="Reviewed Order Revision"/>
+        <column xsi:type="varchar" name="baseline" length="64" nullable="false" comment="Expected Native Revision"/>
+        <column xsi:type="int" name="total" unsigned="true" nullable="false" comment="Assignment Count"/>
+        <column xsi:type="int" name="writes" unsigned="true" nullable="false" comment="Position Change Count"/>
+        <column xsi:type="mediumtext" name="targets" nullable="false" comment="Approved Position Map"/>
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="true" comment="Publication Change ID"/>
+        <column xsi:type="int" name="restore_id" unsigned="true" nullable="true" comment="Restoration Change ID"/>
+        <column xsi:type="int" name="progress" unsigned="true" nullable="false" default="0" comment="Refresh Cursor"/>
+        <column xsi:type="text" name="detail" nullable="false" comment="Operator Status"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false" comment="Queued At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Last Progress"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="job_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_BULK_CATEGORY_ID_JOB_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="job_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_BULK_STORE_ID_STATE_JOB_ID" indexType="btree">
+            <column name="store_id"/>
+            <column name="state"/>
+            <column name="job_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_BULK_STATE_UPDATED_AT" indexType="btree">
+            <column name="state"/>
+            <column name="updated_at"/>
+        </index>
+    </table>
+    <table name="kramkit_merch_audit" resource="default" engine="innodb" comment="Import Audit Attempts">
+        <column xsi:type="int" name="audit_id" unsigned="true" nullable="false" identity="true" comment="Audit ID"/>
+        <column xsi:type="int" name="job_id" unsigned="true" nullable="false" comment="Bulk Job ID"/>
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" comment="Native Change ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" comment="Review Store ID"/>
+        <column xsi:type="int" name="actor_id" unsigned="true" nullable="false" comment="Requesting Administrator"/>
+        <column xsi:type="varchar" name="operation" length="12" nullable="false" comment="Operation"/>
+        <column xsi:type="varchar" name="state" length="16" nullable="false" comment="Audit Status"/>
+        <column xsi:type="boolean" name="issue" nullable="false" default="0" comment="Requires Attention"/>
+        <column xsi:type="smallint" name="attempt" unsigned="true" nullable="false" default="1" comment="Attempt"/>
+        <column xsi:type="int" name="total" unsigned="true" nullable="false" comment="Expected Direct Links"/>
+        <column xsi:type="int" name="checked" unsigned="true" nullable="false" default="0" comment="Checked Links"/>
+        <column xsi:type="text" name="detail" nullable="false" comment="Operator Guidance"/>
+        <column xsi:type="mediumtext" name="views" nullable="false" comment="Store Checks"/>
+        <column xsi:type="datetime" name="due_at" nullable="true" comment="Next Check UTC"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="false" comment="Attempt UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="audit_id"/></constraint>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_CHANGE_ID_AUDIT_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="store_id"/>
+            <column name="change_id"/>
+            <column name="audit_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_STORE_ID_ISSUE_AUDIT_ID" indexType="btree">
+            <column name="store_id"/>
+            <column name="issue"/>
+            <column name="audit_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_DUE_AT_AUDIT_ID" indexType="btree">
+            <column name="due_at"/>
+            <column name="audit_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_AUDIT_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="store_id"/>
+            <column name="audit_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_ISSUE_AUDIT_ID" indexType="btree">
+            <column name="category_id"/>
+            <column name="store_id"/>
+            <column name="issue"/>
+            <column name="audit_id"/>
+        </index>
+        <index referenceId="KRAMKIT_MERCH_AUDIT_CHANGE_ID_AUDIT_ID" indexType="btree">
+            <column name="change_id"/>
+            <column name="audit_id"/>
+        </index>
+    </table>
+</schema>

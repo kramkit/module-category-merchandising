@@ -1,0 +1,175 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<details class="km-bulk" data-mage-init='{"KramKit_CategoryMerchandising/js/bulk":{}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/bulk')) ?>">
+    <summary><?= $escaper->escapeHtml(__('Bulk order · CSV')) ?></summary>
+    <div class="kb-content">
+        <div class="kb-toolbar">
+            <p class="kb-selection" data-kb="scope" aria-live="polite">
+                <?= $escaper->escapeHtml(__('Select a category and store view above.')) ?>
+            </p>
+            <button class="action-secondary" type="button" data-kb="export" disabled>
+                <?= $escaper->escapeHtml(__('Export current order')) ?>
+            </button>
+        </div>
+        <p class="kb-help">
+            <?= $escaper->escapeHtml(__('Use CSV for up to 50,000 direct products without loading the board.')) ?>
+            <?= $escaper->escapeHtml(__('Export rejects SKUs that spreadsheets can read as formulas.')) ?>
+        </p>
+        <div class="message message-error" data-kb="error" role="alert" tabindex="-1" hidden></div>
+        <p class="kb-status" data-kb="status" role="status"></p>
+        <form class="kb-editor" data-kb="editor">
+            <p class="kb-help" id="kk-bulk-format">
+                <?= $escaper->escapeHtml(__('Use UTF-8 CSV (up to 8 MiB) with the exact header sku,slot.')) ?>
+                <?= $escaper->escapeHtml(__('Keep SKUs as text, including any leading zeroes.')) ?>
+                <?= $escaper->escapeHtml(__('Assign each listed SKU a unique slot from 1 to the category size.')) ?>
+                <?= $escaper->escapeHtml(__('Products omitted from the CSV keep their relative order.')) ?>
+                <?= $escaper->escapeHtml(__('Category membership stays the same.')) ?>
+            </p>
+            <label class="kb-file">
+                <?= $escaper->escapeHtml(__('Choose a CSV file')) ?>
+                <input type="file" data-kb="file" accept=".csv,text/csv" aria-describedby="kk-bulk-format">
+            </label>
+            <p class="kb-status" data-kb="file-status" role="status"></p>
+            <label>
+                <?= $escaper->escapeHtml(__('Paste or edit CSV')) ?>
+                <textarea class="admin__control-textarea kb-csv" data-kb="csv" rows="5" spellcheck="false"
+                          autocapitalize="none" aria-describedby="kk-bulk-format"></textarea>
+            </label>
+            <div class="kb-toolbar">
+                <button class="action-secondary" type="submit" data-kb="preview" disabled>
+                    <?= $escaper->escapeHtml(__('Preview CSV order')) ?>
+                </button>
+                <button class="action-tertiary" type="button" data-kb="clear" disabled>
+                    <?= $escaper->escapeHtml(__('Clear CSV')) ?>
+                </button>
+            </div>
+        </form>
+        <section class="kb-validation message message-error" data-kb="validation" tabindex="-1" hidden
+                 aria-labelledby="kk-bulk-validation-title">
+            <h3 id="kk-bulk-validation-title" data-kb="validation-title"></h3>
+            <p data-kb="validation-limit" hidden></p>
+            <ul data-kb="validation-lines"></ul>
+        </section>
+        <section class="kb-preview" data-kb="review" aria-labelledby="kk-bulk-preview-title" hidden>
+            <h3 id="kk-bulk-preview-title" data-kb="review-title" tabindex="-1"></h3>
+            <dl class="kb-counts">
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Direct products')) ?></dt>
+                    <dd data-kb="total"></dd>
+                </div>
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Slots set by CSV')) ?></dt>
+                    <dd data-kb="pinned"></dd>
+                </div>
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Moved products')) ?></dt>
+                    <dd data-kb="moved"></dd>
+                </div>
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Position writes')) ?></dt>
+                    <dd data-kb="writes"></dd>
+                </div>
+            </dl>
+            <p class="kb-help">
+                <?= $escaper->escapeHtml(__('A slot is a product’s rank in the category order, starting at 1.')) ?>
+                <?= $escaper->escapeHtml(__('A position is Magento’s stored value for that assignment.')) ?>
+            </p>
+            <ul class="kb-validation message message-warning" data-kb="blocked" hidden></ul>
+            <div class="kb-results" data-kb="results">
+                <div class="kb-toolbar kb-filters">
+                    <label>
+                        <?= $escaper->escapeHtml(__('Show products')) ?>
+                        <select class="admin__control-select" data-kb="filter">
+                            <option value="all"><?= $escaper->escapeHtml(__('All products')) ?></option>
+                            <option value="pinned"><?= $escaper->escapeHtml(__('Slots set by CSV')) ?></option>
+                            <option value="moved"><?= $escaper->escapeHtml(__('Moved products')) ?></option>
+                            <option value="writes"><?= $escaper->escapeHtml(__('Position writes')) ?></option>
+                        </select>
+                    </label>
+                    <label>
+                        <?= $escaper->escapeHtml(__('Find by SKU')) ?>
+                        <input class="admin__control-text" type="search" data-kb="query" maxlength="64">
+                    </label>
+                    <div class="kb-pagination">
+                        <button class="action-secondary" type="button" data-kb="previous">
+                            <?= $escaper->escapeHtml(__('Previous')) ?>
+                        </button>
+                        <button class="action-secondary" type="button" data-kb="next">
+                            <?= $escaper->escapeHtml(__('Next')) ?>
+                        </button>
+                    </div>
+                </div>
+                <p class="kb-help kb-range" data-kb="range" role="status"></p>
+                <div class="kb-table" role="region" tabindex="0"
+                     aria-label="<?= $escaper->escapeHtmlAttr(__('Bulk order position comparison')) ?>">
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('SKU')) ?></th>
+                                <th class="data-grid-th" scope="col">
+                                    <?= $escaper->escapeHtml(__('Current slot')) ?>
+                                </th>
+                                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('New slot')) ?></th>
+                                <th class="data-grid-th" scope="col">
+                                    <?= $escaper->escapeHtml(__('Current position')) ?>
+                                </th>
+                                <th class="data-grid-th" scope="col">
+                                    <?= $escaper->escapeHtml(__('New position')) ?>
+                                </th>
+                                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('CSV line')) ?></th>
+                            </tr>
+                        </thead>
+                        <tbody data-kb="rows"></tbody>
+                    </table>
+                </div>
+            </div>
+            <?php if ($block->canQueueBulk()): ?>
+                <form class="kb-apply" data-kb="apply">
+                    <fieldset data-kb="apply-fields" disabled>
+                        <legend><?= $escaper->escapeHtml(__('Queue order change')) ?></legend>
+                        <p class="kb-help" data-kb="apply-status"></p>
+                        <label>
+                            <?= $escaper->escapeHtml(__('Reason for this change')) ?>
+                            <input class="admin__control-text" type="text" data-kb="reason" maxlength="300" required>
+                        </label>
+                        <label class="kb-confirm">
+                            <input type="checkbox" data-kb="confirmed" required>
+                            <span>
+                                <?= $escaper->escapeHtml(__(
+                                    'I confirm the position changes apply across all store views.'
+                                )) ?>
+                                <?= $escaper->escapeHtml(__('Cron applies the order in the background.')) ?>
+                                <?= $escaper->escapeHtml(__('Storefront changes depend on indexing.')) ?>
+                            </span>
+                        </label>
+                        <button class="action-primary" type="submit" data-kb="queue" disabled>
+                            <?= $escaper->escapeHtml(__('Queue position changes')) ?>
+                        </button>
+                    </fieldset>
+                </form>
+            <?php else: ?>
+                <p class="kb-help">
+                    <?= $escaper->escapeHtml(__('Bulk queue permission is required to apply changes.')) ?>
+                </p>
+            <?php endif; ?>
+        </section>
+        <section class="kb-jobs" aria-labelledby="kk-bulk-jobs-title">
+            <div class="kb-toolbar">
+                <h3 id="kk-bulk-jobs-title"><?= $escaper->escapeHtml(__('Recent bulk jobs')) ?></h3>
+                <button class="action-secondary" type="button" data-kb="refresh" disabled>
+                    <?= $escaper->escapeHtml(__('Refresh jobs')) ?>
+                </button>
+            </div>
+            <p class="kb-help">
+                <?= $escaper->escapeHtml(__('Up to 10 jobs in this view. Pending jobs appear first.')) ?>
+                <?= $escaper->escapeHtml(__('Refresh to see progress after cron runs and indexes update.')) ?>
+            </p>
+            <div class="message message-error" data-kb="jobs-error" role="alert" hidden></div>
+            <p class="kb-status" data-kb="jobs-status" role="status" tabindex="-1"></p>
+            <ol class="kb-job-list" data-kb="jobs"></ol>
+        </section>
+    </div>
+</details>

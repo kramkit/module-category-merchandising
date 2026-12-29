@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="kramkit_merch_reconcile" instance="KramKit\CategoryMerchandising\Cron\Reconcile" method="execute">
+            <schedule>*/15 * * * *</schedule>
+        </job>
+        <job name="kramkit_merch_campaigns" instance="KramKit\CategoryMerchandising\Cron\Campaigns" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="kramkit_merch_bulk" instance="KramKit\CategoryMerchandising\Cron\BulkOrders" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="kramkit_merch_audit" instance="KramKit\CategoryMerchandising\Cron\AuditImports" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+    </group>
+</config>

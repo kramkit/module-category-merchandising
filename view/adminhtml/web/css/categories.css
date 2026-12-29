@@ -1,0 +1,99 @@
+.kk-category-picker {
+    margin: 0 0 1.5rem;
+    max-width: 58rem;
+}
+
+.kk-category-picker [hidden] {
+    display: none !important;
+}
+
+.kk-category-label {
+    display: block;
+    font-weight: 600;
+}
+
+.kk-category-tools {
+    align-items: stretch;
+    display: flex;
+    gap: .8rem;
+    margin-top: .5rem;
+}
+
+.kk-category-tools .kk-category-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.kk-category-panel {
+    background: #fff;
+    border: 1px solid #c7c7c7;
+    border-radius: .4rem;
+    box-shadow: 0 .2rem .8rem rgba(0, 0, 0, .08);
+    margin-top: .8rem;
+    padding: 1rem;
+}
+
+.kk-category-trail {
+    color: #555;
+    margin-bottom: .6rem;
+    overflow-wrap: anywhere;
+}
+
+.kk-category-trail button {
+    background: transparent;
+    border: 0;
+    color: #006bb4;
+    padding: .2rem;
+    text-decoration: underline;
+}
+
+.kk-category-list {
+    list-style: none;
+    margin: 0;
+    max-height: 30rem;
+    overflow: auto;
+    padding: 0;
+}
+
+.kk-category-item {
+    align-items: center;
+    border-top: 1px solid #e4e4e4;
+    display: flex;
+    gap: .6rem;
+    padding: .4rem 0;
+}
+
+.kk-category-item .kk-category-choose {
+    background: transparent;
+    border: 0;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: .6rem;
+    text-align: left;
+}
+
+.kk-category-item .kk-category-choose:hover,
+.kk-category-item .kk-category-choose:focus {
+    background: #edf6fb;
+}
+
+.kk-category-details {
+    color: #555;
+    display: block;
+    font-weight: normal;
+}
+
+.kk-category-details small {
+    font-size: 1.2rem;
+}
+
+.kk-category-selection,
+.kk-category-status {
+    color: #555;
+    margin-top: .5rem;
+}
+
+.kk-category-more {
+    margin-top: .8rem;
+}

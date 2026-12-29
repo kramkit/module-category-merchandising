@@ -1,0 +1,154 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<details class="km-campaigns" data-mage-init='{"KramKit_CategoryMerchandising/js/campaigns":{}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/campaigns')) ?>" hidden>
+    <summary>
+        <?= $escaper->escapeHtml(__('Campaign calendar')) ?>
+        <span data-kc="summary" aria-live="polite"></span>
+    </summary>
+    <div class="kc-content">
+        <p class="kc-scope">
+            <strong><?= $escaper->escapeHtml(__('Campaigns change positions across all store views.')) ?></strong>
+            <?= $escaper->escapeHtml(__('The selected store view supplies availability and the timezone.')) ?>
+            <?= $escaper->escapeHtml(__('Approved windows for this category cannot overlap across store views.')) ?>
+            <?= $escaper->escapeHtml(__('To manage a campaign, open its store view on the board.')) ?>
+        </p>
+        <div class="kc-toolbar">
+            <div class="kc-clock" data-kc="clock"></div>
+            <button type="button" class="action-secondary" data-kc="refresh" disabled>
+                <?= $escaper->escapeHtml(__('Refresh calendar')) ?>
+            </button>
+        </div>
+        <div role="alert" class="message message-error" data-kc="error" hidden></div>
+        <div role="status" class="message message-notice" data-kc="notice" hidden></div>
+        <p data-kc="empty" hidden><?= $escaper->escapeHtml(__('No campaigns for this category.')) ?></p>
+        <ol class="kc-calendar" data-kc="items" hidden></ol>
+        <p class="kc-help" data-kc="read-only" hidden>
+            <?= $escaper->escapeHtml(__('Creating a campaign draft requires campaign design permission.')) ?>
+        </p>
+        <details class="kc-compose" data-kc="compose" hidden>
+            <summary><?= $escaper->escapeHtml(__('New campaign')) ?></summary>
+            <form data-kc="editor">
+                <fieldset class="kc-editor-fields" data-kc="editor-fields" disabled>
+                    <div class="kc-grid">
+                        <label>
+                            <?= $escaper->escapeHtml(__('Campaign name')) ?>
+                            <input class="admin__control-text" type="text" data-kc="name" maxlength="100" required>
+                        </label>
+                        <label class="kc-reason">
+                            <?= $escaper->escapeHtml(__('Reason for the campaign')) ?>
+                            <input class="admin__control-text" type="text" data-kc="reason" maxlength="500" required>
+                        </label>
+                        <label>
+                            <?= $escaper->escapeHtml(__('Start in store time')) ?>
+                            <input class="admin__control-text" type="datetime-local" data-kc="start" required>
+                        </label>
+                        <label>
+                            <?= $escaper->escapeHtml(__('End in store time')) ?>
+                            <input class="admin__control-text" type="datetime-local" data-kc="end" required>
+                        </label>
+                        <label>
+                            <?= $escaper->escapeHtml(__('Primary SKU')) ?>
+                            <input class="admin__control-text" type="text" data-kc="primary" maxlength="64" required>
+                        </label>
+                        <label>
+                            <?= $escaper->escapeHtml(__('Backup SKU (optional)')) ?>
+                            <input class="admin__control-text" type="text" data-kc="backup" maxlength="64">
+                        </label>
+                    </div>
+                    <p class="kc-help">
+                        <?= $escaper->escapeHtml(__('Choose a window in the store timezone shown above.')) ?>
+                        <?= $escaper->escapeHtml(__('Avoid times skipped or repeated by daylight saving changes.')) ?>
+                        <?= $escaper->escapeHtml(__('Cron applies and restores the order on scheduled runs.')) ?>
+                    </p>
+                    <p class="kc-help">
+                        <?= $escaper->escapeHtml(__('Use exact SKUs directly assigned to this category.')) ?>
+                        <?= $escaper->escapeHtml(__('The primary takes slot 1 whenever available.')) ?>
+                        <?= $escaper->escapeHtml(__('An available backup takes over until the primary returns.')) ?>
+                        <?= $escaper->escapeHtml(__('A running campaign stops if neither SKU is available.')) ?>
+                        <?= $escaper->escapeHtml(__('Magento then restores the prior order.')) ?>
+                        <?= $escaper->escapeHtml(__('Board strategy, available-first and remaining pins apply.')) ?>
+                    </p>
+                    <button type="submit" class="action-secondary">
+                        <?= $escaper->escapeHtml(__('Preview campaign')) ?>
+                    </button>
+                </fieldset>
+            </form>
+        </details>
+        <section class="kc-review" data-kc="review" tabindex="-1" hidden>
+            <div class="kc-toolbar">
+                <h3 data-kc="review-title"></h3>
+                <button type="button" class="action-tertiary" data-kc="close-review">
+                    <?= $escaper->escapeHtml(__('Close order review')) ?>
+                </button>
+            </div>
+            <p data-kc="review-window"></p>
+            <p data-kc="review-skus"></p>
+            <p data-kc="views" hidden></p>
+            <ul class="message message-error kc-alert" data-kc="blocked" hidden></ul>
+            <ul class="message message-warning kc-alert" data-kc="warnings" hidden></ul>
+            <dl class="kc-counts">
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Products')) ?></dt>
+                    <dd data-kc="count-products"></dd>
+                </div>
+                <div>
+                    <dt><?= $escaper->escapeHtml(__('Primary position changes')) ?></dt>
+                    <dd data-kc="count-primary"></dd>
+                </div>
+                <div data-kc="fallback-count" hidden>
+                    <dt><?= $escaper->escapeHtml(__('Backup position changes')) ?></dt>
+                    <dd data-kc="count-backup"></dd>
+                </div>
+            </dl>
+            <details class="kc-history" data-kc="history" hidden>
+                <summary><?= $escaper->escapeHtml(__('Recent campaign activity (up to 20 changes)')) ?></summary>
+                <ol data-kc="events"></ol>
+            </details>
+            <div class="kc-review-tools">
+                <label class="kc-filter">
+                    <?= $escaper->escapeHtml(__('Find by name or SKU')) ?>
+                    <input class="admin__control-text" type="search" data-kc="find">
+                </label>
+                <span data-kc="range" role="status"></span>
+                <button type="button" class="action-secondary" data-kc="previous">
+                    <?= $escaper->escapeHtml(__('Previous')) ?>
+                </button>
+                <button type="button" class="action-secondary" data-kc="next">
+                    <?= $escaper->escapeHtml(__('Next')) ?>
+                </button>
+            </div>
+            <div class="kc-table" tabindex="0" role="region"
+                 aria-label="<?= $escaper->escapeHtmlAttr(__('Campaign order comparison')) ?>">
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                            <th class="data-grid-th" scope="col">
+                                <?= $escaper->escapeHtml(__('Current slot')) ?>
+                            </th>
+                            <th class="data-grid-th" scope="col">
+                                <?= $escaper->escapeHtml(__('Primary slot')) ?>
+                            </th>
+                            <th class="data-grid-th" scope="col" data-kc="fallback-column" hidden>
+                                <?= $escaper->escapeHtml(__('Backup slot')) ?>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody data-kc="rows"></tbody>
+                </table>
+            </div>
+            <p data-kc="no-results" hidden><?= $escaper->escapeHtml(__('No matching products.')) ?></p>
+            <div class="kc-save" data-kc="save-panel" hidden>
+                <button type="button" class="action-primary" data-kc="save" disabled>
+                    <?= $escaper->escapeHtml(__('Save campaign draft')) ?>
+                </button>
+                <span>
+                    <?= $escaper->escapeHtml(__('A saved draft requires approval before it can be scheduled.')) ?>
+                </span>
+            </div>
+        </section>
+    </div>
+</details>

@@ -1,0 +1,57 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$check = $block->canRecheckAudits();
+$canRecheck = $check ? 'true' : 'false';
+?>
+<details class="km-audits"
+         data-mage-init='{"KramKit_CategoryMerchandising/js/audits":{
+             "canRecheck":<?= $escaper->escapeHtmlAttr($canRecheck) ?>
+         }}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/audits')) ?>">
+    <summary><?= $escaper->escapeHtml(__('Import audit history')) ?></summary>
+    <div class="ka-content">
+        <p class="ka-help">
+            <?= $escaper->escapeHtml(__(
+                'Checks compare the full native order of direct category assignments and the store-view index.'
+            )) ?>
+            <?= $escaper->escapeHtml(__(
+                'Storefront coverage is limited to the first 12 products in the guest listing.'
+            )) ?>
+        </p>
+        <p class="ka-help">
+            <?= $escaper->escapeHtml(__(
+                'Issues includes checks that are waiting, need review, failed, or were superseded.'
+            )) ?>
+            <?= $escaper->escapeHtml(__('Earlier issues remain visible after a later check passes.')) ?>
+            <?php if ($check): ?>
+                <?= $escaper->escapeHtml(__('Recheck order runs the verification again without writing positions.')) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml(__('This history is read-only.')) ?>
+            <?php endif; ?>
+        </p>
+        <div class="ka-toolbar">
+            <label class="ka-filter">
+                <?= $escaper->escapeHtml(__('Show')) ?>
+                <select class="admin__control-select" data-ka="filter" disabled>
+                    <option value="issues"><?= $escaper->escapeHtml(__('Issues')) ?></option>
+                    <option value="all"><?= $escaper->escapeHtml(__('All checks')) ?></option>
+                </select>
+            </label>
+            <button class="action-secondary" type="button" data-ka="refresh" disabled>
+                <?= $escaper->escapeHtml(__('Refresh history')) ?>
+            </button>
+        </div>
+        <p class="ka-scope" data-ka="scope">
+            <?= $escaper->escapeHtml(__('Select a category and store view above.')) ?>
+        </p>
+        <div class="message message-error" data-ka="error" role="alert" hidden></div>
+        <p class="ka-status" data-ka="notice" role="status"></p>
+        <p class="ka-status" data-ka="status" role="status" tabindex="-1"></p>
+        <ol class="ka-checks" data-ka="checks" role="list"
+            aria-label="<?= $escaper->escapeHtmlAttr(__('Import audit checks, newest first')) ?>"></ol>
+        <button class="action-secondary ka-more" type="button" data-ka="more" hidden>
+            <?= $escaper->escapeHtml(__('Load older')) ?>
+        </button>
+    </div>
+</details>

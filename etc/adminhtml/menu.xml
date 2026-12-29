@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_CategoryMerchandising::preview" title="Category Merchandising" translate="title"
+             module="KramKit_CategoryMerchandising" sortOrder="25" parent="Magento_Catalog::inventory"
+             action="kramkit_merch/board/index" resource="KramKit_CategoryMerchandising::preview"/>
+    </menu>
+</config>

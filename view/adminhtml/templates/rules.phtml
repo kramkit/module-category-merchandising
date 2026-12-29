@@ -1,0 +1,169 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<details class="km-rules" data-mage-init='{"KramKit_CategoryMerchandising/js/rules":{}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/rules')) ?>">
+    <summary>
+        <?= $escaper->escapeHtml(__('Merchandising rule')) ?>
+        <span data-kr="rule-status"></span>
+    </summary>
+    <div class="kr-content">
+        <p class="kr-scope">
+            <strong><?= $escaper->escapeHtml(__('Publishing changes assignments across all store views.')) ?></strong>
+            <?= $escaper->escapeHtml(__('The selected view supplies product values and stock.')) ?>
+        </p>
+        <div role="alert" class="message message-error" data-kr="error" hidden></div>
+        <div role="status" class="message message-notice" data-kr="notice" hidden></div>
+        <button type="button" data-kr="retry" hidden><?= $escaper->escapeHtml(__('Reload rule')) ?></button>
+        <form data-kr="editor" hidden>
+            <fieldset class="kr-editor-fields" data-kr="editor-fields">
+                <div class="kr-definition">
+                    <label>
+                        <?= $escaper->escapeHtml(__('Rule name')) ?>
+                        <input type="text" class="admin__control-text" data-kr="name" required maxlength="200">
+                    </label>
+                    <label>
+                        <?= $escaper->escapeHtml(__('Source category')) ?>
+                        <select class="admin__control-select" data-kr="source" required></select>
+                    </label>
+                    <label data-kr="manual-label" hidden>
+                        <?= $escaper->escapeHtml(__('Source category ID')) ?>
+                        <input type="number" class="admin__control-text" data-kr="source-id" min="2" step="1">
+                    </label>
+                </div>
+                <p class="kr-help"><?= $escaper->escapeHtml(__('Choose another source with up to 500 items.')) ?></p>
+
+                <fieldset class="kr-group">
+                    <legend><?= $escaper->escapeHtml(__('Match conditions')) ?></legend>
+                    <div class="kr-match">
+                        <label>
+                            <?= $escaper->escapeHtml(__('Match')) ?>
+                            <select class="admin__control-select" data-kr="mode">
+                                <option value="all"><?= $escaper->escapeHtml(__('All conditions')) ?></option>
+                                <option value="any"><?= $escaper->escapeHtml(__('Any condition')) ?></option>
+                            </select>
+                        </label>
+                        <label>
+                            <?= $escaper->escapeHtml(__('Minimum coverage for configurable products (%)')) ?>
+                            <input type="number" class="admin__control-text" data-kr="minimum"
+                                   min="0" max="100" step="1" required>
+                        </label>
+                    </div>
+                    <div class="kr-conditions" data-kr="conditions"></div>
+                    <button type="button" data-kr="add-condition">
+                        <?= $escaper->escapeHtml(__('Add condition')) ?>
+                    </button>
+                </fieldset>
+
+                <fieldset class="kr-group">
+                    <legend><?= $escaper->escapeHtml(__('Membership and order')) ?></legend>
+                    <p class="kr-help">
+                        <?= $escaper->escapeHtml(__('Manual assignments are protected. Enter one SKU per line.')) ?>
+                        <?= $escaper->escapeHtml(__('Keep retains a linked SKU. Exclude prevents a rule match.')) ?>
+                    </p>
+                    <div class="kr-sku-lists">
+                        <?php foreach ([
+                            'keep' => __('Keep existing assignments'),
+                            'exclude' => __('Exclude from rule'),
+                            'boost' => __('Move higher'),
+                            'demote' => __('Move lower'),
+                        ] as $key => $label): ?>
+                            <label>
+                                <?= $escaper->escapeHtml($label) ?>
+                                <textarea class="admin__control-textarea" rows="3"
+                                          data-kr="<?= $escaper->escapeHtmlAttr($key) ?>"></textarea>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                    <h4><?= $escaper->escapeHtml(__('Locked slots')) ?></h4>
+                    <div class="kr-locks" data-kr="locks"></div>
+                    <button type="button" data-kr="add-lock"><?= $escaper->escapeHtml(__('Lock a slot')) ?></button>
+                </fieldset>
+
+                <fieldset class="kr-group">
+                    <legend><?= $escaper->escapeHtml(__('Schedule')) ?></legend>
+                    <label class="kr-check">
+                        <input type="checkbox" data-kr="automatic">
+                        <?= $escaper->escapeHtml(__('Apply this rule automatically on schedule')) ?>
+                    </label>
+                    <p class="kr-help"><?= $escaper->escapeHtml(__('Publish to save the 15-minute schedule.')) ?></p>
+                    <div class="kr-help" data-kr="last-run"></div>
+                </fieldset>
+                <button type="submit" class="action-primary">
+                    <?= $escaper->escapeHtml(__('Preview rule changes')) ?>
+                </button>
+            </fieldset>
+        </form>
+        <?php if ($block->canPublish()): ?>
+            <div class="kr-actions">
+                <button type="button" data-kr="preview-restore" hidden>
+                    <?= $escaper->escapeHtml(__('Preview previous assignments')) ?>
+                </button>
+                <button type="button" data-kr="pause" hidden><?= $escaper->escapeHtml(__('Pause schedule')) ?></button>
+            </div>
+        <?php endif; ?>
+        <section class="kr-review" data-kr="review" tabindex="-1" hidden>
+            <h3 data-kr="review-title"></h3>
+            <p data-kr="review-status" role="status"></p>
+            <p data-kr="views"></p>
+            <dl class="kr-counts">
+                <div><dt><?= $escaper->escapeHtml(__('Added')) ?></dt><dd data-kr="added"></dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Removed')) ?></dt><dd data-kr="removed"></dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Held')) ?></dt><dd data-kr="held"></dd></div>
+                <div><dt><?= $escaper->escapeHtml(__('Moved')) ?></dt><dd data-kr="moved"></dd></div>
+            </dl>
+            <ul class="message message-error kr-alert" data-kr="blocked" hidden></ul>
+            <ul class="message message-warning kr-alert" data-kr="warnings" hidden></ul>
+            <div class="kr-tools">
+                <label class="kr-filter">
+                    <?= $escaper->escapeHtml(__('Filter by SKU, product or reason')) ?>
+                    <input type="search" class="admin__control-text" data-kr="find">
+                </label>
+                <label>
+                    <?= $escaper->escapeHtml(__('Change')) ?>
+                    <select data-kr="action-filter" class="admin__control-select">
+                        <option value=""><?= $escaper->escapeHtml(__('All products')) ?></option>
+                        <option value="added"><?= $escaper->escapeHtml(__('Added')) ?></option>
+                        <option value="removed"><?= $escaper->escapeHtml(__('Removed')) ?></option>
+                        <option value="moved"><?= $escaper->escapeHtml(__('Moved')) ?></option>
+                        <option value="held"><?= $escaper->escapeHtml(__('Held')) ?></option>
+                        <option value="skipped"><?= $escaper->escapeHtml(__('Skipped')) ?></option>
+                    </select>
+                </label>
+                <span role="status" data-kr="range"></span>
+                <button type="button" data-kr="prev"><?= $escaper->escapeHtml(__('Previous')) ?></button>
+                <button type="button" data-kr="next"><?= $escaper->escapeHtml(__('Next')) ?></button>
+            </div>
+            <div class="kr-table" tabindex="0" role="region"
+                 aria-label="<?= $escaper->escapeHtmlAttr(__('Rule comparison')) ?>">
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Product')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Change')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Current slot')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('New slot')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Source')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Reason')) ?></th>
+                            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Coverage')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody data-kr="comparison"></tbody>
+                </table>
+            </div>
+            <p data-kr="empty" role="status" hidden><?= $escaper->escapeHtml(__('No matching products.')) ?></p>
+            <?php if ($block->canPublish()): ?>
+                <label class="kr-check" data-kr="acknowledgement" hidden>
+                    <input type="checkbox" data-kr="acknowledge">
+                    <?= $escaper->escapeHtml(__('I have reviewed the warnings.')) ?>
+                </label>
+                <button type="button" class="action-primary" data-kr="apply" disabled>
+                    <?= $escaper->escapeHtml(__('Publish rule')) ?>
+                </button>
+            <?php else: ?>
+                <p><?= $escaper->escapeHtml(__('Publishing requires permission.')) ?></p>
+            <?php endif; ?>
+        </section>
+    </div>
+</details>

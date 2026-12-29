@@ -1,0 +1,216 @@
+.kk-merch .km-bulk {
+    margin: 1.4rem 0;
+    border: 1px solid #cbc6c0;
+    border-radius: 3px;
+    background: #fff;
+}
+.km-bulk > summary {
+    padding: 1.1rem 1.5rem;
+    background: #f8f7f5;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.km-bulk[open] > summary {
+    border-bottom: 1px solid #cbc6c0;
+}
+.km-bulk > summary:focus-visible,
+.km-bulk .kb-table:focus-visible {
+    outline: 2px solid #136169;
+    outline-offset: -2px;
+}
+.km-bulk .kb-content {
+    padding: 1.4rem 1.5rem 1.6rem;
+}
+.km-bulk .kb-toolbar,
+.km-bulk .kb-pagination,
+.km-bulk .kb-job-heading,
+.km-bulk .kb-job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem 1.2rem;
+}
+.km-bulk .kb-selection,
+.km-bulk h3 {
+    margin: 0;
+    font-weight: 600;
+}
+.km-bulk .kb-selection {
+    overflow-wrap: anywhere;
+}
+.km-bulk .kb-help,
+.km-bulk .kb-range {
+    margin: .6rem 0 0;
+    color: #514d49;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+.km-bulk .kb-status {
+    margin: 0;
+    color: #285a5e;
+    font-size: 1.3rem;
+}
+.km-bulk .kb-status:not(:empty),
+.km-bulk .message {
+    margin-top: .8rem;
+}
+.km-bulk .kb-editor {
+    display: grid;
+    gap: .9rem;
+    max-width: 78rem;
+    margin-top: 1.2rem;
+}
+.km-bulk .kb-editor .kb-help {
+    margin-top: 0;
+}
+.km-bulk .kb-file {
+    justify-items: start;
+}
+.km-bulk .kb-file input {
+    max-width: 100%;
+}
+.km-bulk .kb-csv {
+    width: 100%;
+    min-height: 8rem;
+    resize: vertical;
+    white-space: pre;
+    font-family: monospace;
+    font-weight: 400;
+}
+.km-bulk .kb-validation {
+    padding: .9rem 1.2rem;
+    overflow-wrap: anywhere;
+}
+.km-bulk ul.kb-validation,
+.km-bulk .kb-validation ul {
+    padding-inline-start: 2.8rem;
+}
+.km-bulk .kb-preview,
+.km-bulk .kb-jobs {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #d9d3cc;
+}
+.km-bulk .kb-counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1px;
+    max-width: 78rem;
+    margin: .8rem 0;
+    border: 1px solid #d9d3cc;
+    background: #d9d3cc;
+}
+.km-bulk .kb-counts div {
+    padding: .7rem 1rem;
+    background: #f8f7f5;
+}
+.km-bulk .kb-counts dt {
+    color: #514d49;
+    font-size: 1.3rem;
+}
+.km-bulk .kb-counts dd {
+    margin: .2rem 0 0;
+    color: #154e53;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+.km-bulk .kb-filters {
+    align-items: end;
+    margin-top: 1rem;
+}
+.km-bulk .kb-filters input,
+.km-bulk .kb-filters select {
+    max-width: 100%;
+}
+.km-bulk .kb-pagination button[aria-disabled="true"] {
+    opacity: .5;
+    cursor: default;
+}
+.km-bulk .kb-table {
+    max-height: 42rem;
+    margin-top: .7rem;
+    overflow: auto;
+}
+.km-bulk .kb-table th[scope="row"] {
+    min-width: 12rem;
+    max-width: 28rem;
+    overflow-wrap: anywhere;
+}
+.km-bulk .kb-table th[scope="col"] {
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+}
+.km-bulk .kb-table tbody > tr:nth-child(even) {
+    background: #f5f4f2;
+}
+.km-bulk .kb-apply {
+    max-width: 78rem;
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    background: #f8f7f5;
+    border-inline-start: 3px solid #126a72;
+}
+.km-bulk .kb-apply fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.km-bulk .kb-apply legend {
+    margin: 0 0 .5rem;
+    font-weight: 600;
+}
+.km-bulk .kb-apply label,
+.km-bulk .kb-apply button {
+    margin-top: .8rem;
+}
+.km-bulk .kb-confirm {
+    display: flex;
+    gap: .8rem;
+    align-items: baseline;
+    line-height: 1.45;
+}
+.km-bulk .kb-job-list {
+    display: grid;
+    gap: .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.km-bulk .kb-job-list:not(:empty) {
+    margin-top: .8rem;
+}
+.km-bulk .kb-job {
+    padding: .9rem 1.1rem;
+    border: 1px solid #d9d3cc;
+    overflow-wrap: anywhere;
+}
+.km-bulk .kb-job p {
+    margin: .35rem 0 0;
+}
+.km-bulk .kb-job time {
+    margin: 0;
+}
+.km-bulk .kb-job-state {
+    padding: .2rem .65rem;
+    background: #f0eeeb;
+    color: #39332e;
+    border-radius: 2px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.km-bulk .kb-job-state[data-state="applied"],
+.km-bulk .kb-job-state[data-state="restored"] {
+    background: #e7f4ef;
+    color: #1f5444;
+}
+.km-bulk .kb-job-state[data-state="blocked"],
+.km-bulk .kb-job-state[data-state="failed"],
+.km-bulk .kb-job-state[data-state="attention"] {
+    background: #fff0dc;
+    color: #6d320a;
+}
+.km-bulk .kb-job-actions {
+    margin-top: .65rem;
+}

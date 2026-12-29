@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="KramKit_CategoryMerchandising::css/board.css"/>
+        <css src="KramKit_CategoryMerchandising::css/categories.css"/>
+        <css src="KramKit_CategoryMerchandising::css/controls.css"/>
+        <css src="KramKit_CategoryMerchandising::css/review.css"/>
+        <css src="KramKit_CategoryMerchandising::css/rules.css"/>
+        <css src="KramKit_CategoryMerchandising::css/campaigns.css"/>
+        <css src="KramKit_CategoryMerchandising::css/bulk.css"/>
+        <css src="KramKit_CategoryMerchandising::css/audits.css"/>
+        <css src="KramKit_CategoryMerchandising::css/experiment.css"/>
+        <css src="KramKit_CategoryMerchandising::css/operations.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.board" template="KramKit_CategoryMerchandising::board.phtml">
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.operations"
+                       as="operations" template="KramKit_CategoryMerchandising::operations.phtml"
+                       aclResource="KramKit_CategoryMerchandising::operations"/>
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.experiment"
+                       as="experiment" template="KramKit_CategoryMerchandising::experiment.phtml"
+                       aclResource="KramKit_CategoryMerchandising::measure"/>
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.audits"
+                       as="audits" template="KramKit_CategoryMerchandising::audits.phtml"
+                       aclResource="KramKit_CategoryMerchandising::audit"/>
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.bulk"
+                       as="bulk" template="KramKit_CategoryMerchandising::bulk.phtml"
+                       aclResource="KramKit_CategoryMerchandising::bulk"/>
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.rules"
+                       as="rules" template="KramKit_CategoryMerchandising::rules.phtml"
+                       aclResource="KramKit_CategoryMerchandising::rules"/>
+                <block class="KramKit\CategoryMerchandising\Block\Adminhtml\Board" name="kramkit.merch.campaigns"
+                       as="campaigns" template="KramKit_CategoryMerchandising::campaigns.phtml"
+                       aclResource="KramKit_CategoryMerchandising::campaign"/>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

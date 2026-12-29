@@ -1,0 +1,176 @@
+{
+    "kramkit_merch_change": {
+        "column": {
+            "change_id": true,
+            "category_id": true,
+            "store_id": true,
+            "admin_id": true,
+            "undo_of": true,
+            "settings": true,
+            "before_positions": true,
+            "after_positions": true,
+            "created_at": true,
+            "draft_id": true,
+            "draft_version": true,
+            "review": true,
+            "rule_version": true,
+            "rule_before": true,
+            "rule_after": true,
+            "campaign_id": true,
+            "bulk_id": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_CHANGE_CATEGORY_ID_CHANGE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_draft": {
+        "column": {
+            "draft_id": true,
+            "category_id": true,
+            "store_id": true,
+            "version": true,
+            "created_by": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_DRAFT_CATEGORY_ID_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_draft_version": {
+        "column": {
+            "draft_id": true,
+            "version": true,
+            "admin_id": true,
+            "title": true,
+            "note": true,
+            "settings": true,
+            "snapshot": true,
+            "baseline": true,
+            "proposal": true,
+            "rebased": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_DE068604A904831292497474D7EFBA2C": true
+        }
+    },
+    "kramkit_merch_rule": {
+        "column": {
+            "category_id": true,
+            "store_id": true,
+            "version": true,
+            "owner_id": true,
+            "change_id": true,
+            "automatic": true,
+            "snapshot": true,
+            "updated_at": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_RULE_AUTOMATIC_CATEGORY_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_campaign": {
+        "column": {
+            "campaign_id": true,
+            "category_id": true,
+            "store_id": true,
+            "version": true,
+            "state": true,
+            "starts_at": true,
+            "ends_at": true,
+            "next_run": true,
+            "summary": true,
+            "snapshot": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_CAMPAIGN_CATEGORY_ID_STARTS_AT": true,
+            "KRAMKIT_MERCH_CAMPAIGN_NEXT_RUN_CAMPAIGN_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_campaign_event": {
+        "column": {
+            "campaign_id": true,
+            "version": true,
+            "admin_id": true,
+            "operation": true,
+            "summary": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_bulk": {
+        "column": {
+            "job_id": true,
+            "category_id": true,
+            "store_id": true,
+            "admin_id": true,
+            "actor_id": true,
+            "reason": true,
+            "state": true,
+            "revision": true,
+            "baseline": true,
+            "total": true,
+            "writes": true,
+            "targets": true,
+            "change_id": true,
+            "restore_id": true,
+            "progress": true,
+            "detail": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_BULK_CATEGORY_ID_JOB_ID": true,
+            "KRAMKIT_MERCH_BULK_STATE_UPDATED_AT": true,
+            "KRAMKIT_MERCH_BULK_STORE_ID_STATE_JOB_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_merch_audit": {
+        "column": {
+            "audit_id": true,
+            "job_id": true,
+            "change_id": true,
+            "category_id": true,
+            "store_id": true,
+            "actor_id": true,
+            "operation": true,
+            "state": true,
+            "issue": true,
+            "attempt": true,
+            "total": true,
+            "checked": true,
+            "detail": true,
+            "views": true,
+            "due_at": true,
+            "created_at": true
+        },
+        "index": {
+            "KRAMKIT_MERCH_AUDIT_DUE_AT_AUDIT_ID": true,
+            "KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_AUDIT_ID": true,
+            "KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_ISSUE_AUDIT_ID": true,
+            "KRAMKIT_MERCH_AUDIT_CHANGE_ID_AUDIT_ID": true,
+            "KRAMKIT_MERCH_AUDIT_CATEGORY_ID_STORE_ID_CHANGE_ID_AUDIT_ID": true,
+            "KRAMKIT_MERCH_AUDIT_STORE_ID_ISSUE_AUDIT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
