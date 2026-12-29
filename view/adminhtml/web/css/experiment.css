@@ -1,0 +1,155 @@
+.kk-merch .km-experiment {
+    margin: 1.4rem 0;
+    border: 1px solid #cbc6c0;
+    border-radius: 3px;
+    background: #fff;
+}
+.km-experiment > summary {
+    padding: 1.1rem 1.5rem;
+    background: #f8f7f5;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.km-experiment[open] > summary {
+    border-bottom: 1px solid #cbc6c0;
+}
+.km-experiment summary:focus-visible {
+    outline: 2px solid #136169;
+    outline-offset: 2px;
+}
+.km-experiment .ke-content {
+    padding: 1.2rem 1.5rem 1.5rem;
+}
+.km-experiment .ke-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+    align-items: start;
+}
+.km-experiment .ke-card {
+    padding: 1.2rem;
+    border: 1px solid #ddd7d1;
+    border-radius: 3px;
+}
+.km-experiment .ke-card h3 {
+    margin: 0 0 .6rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.km-experiment .ke-help,
+.km-experiment .ke-notice {
+    max-width: 100ch;
+    margin: 0 0 .6rem;
+    color: #514d49;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+.km-experiment .ke-notice:not(:empty),
+.km-experiment .message,
+.km-experiment .ke-method {
+    margin-top: .8rem;
+}
+.km-experiment .ke-notice:empty {
+    margin: 0;
+}
+.km-experiment .ke-notice:not(:empty) {
+    color: #22585d;
+}
+.km-experiment .ke-field {
+    display: grid;
+    gap: .4rem;
+    margin: .8rem 0 1rem;
+    font-weight: 600;
+}
+.km-experiment .ke-field input {
+    box-sizing: border-box;
+    width: min(100%, 14rem);
+}
+.km-experiment .ke-field select {
+    width: fit-content;
+    max-width: 100%;
+}
+.km-experiment .ke-table-scroll {
+    overflow-x: auto;
+    margin-bottom: .7rem;
+}
+.km-experiment .ke-counts,
+.km-experiment .ke-metrics {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.3rem;
+}
+.km-experiment th,
+.km-experiment td {
+    padding: .65rem .75rem;
+    border-bottom: 1px solid #e4dfda;
+    text-align: start;
+    vertical-align: middle;
+}
+.km-experiment thead th {
+    background: #f8f7f5;
+}
+.km-experiment tbody th {
+    font-weight: 500;
+}
+.km-experiment .ke-counts input {
+    box-sizing: border-box;
+    width: 12rem;
+    font-variant-numeric: tabular-nums;
+}
+.km-experiment .ke-guardrail {
+    min-inline-size: 0;
+    margin: 1.1rem 0;
+    padding: 0 .9rem .8rem;
+    border: 1px solid #ddd7d1;
+}
+.km-experiment .ke-guardrail legend {
+    padding: 0 .35rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+.km-experiment .ke-check {
+    display: flex;
+    gap: .65rem;
+    align-items: baseline;
+    margin: .6rem 0 0;
+}
+.km-experiment .ke-results {
+    margin-top: 1rem;
+    border-inline-start: 3px solid #136169;
+}
+.km-experiment .ke-results[data-outcome="stop_review"],
+.km-experiment .ke-results[data-outcome="sample_imbalance"],
+.km-experiment .ke-results[data-outcome="guardrail_uncertain"] {
+    border-inline-start-color: #9f4e15;
+}
+.km-experiment .ke-result-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+    margin-bottom: .5rem;
+}
+.km-experiment .ke-result-heading h3 {
+    margin: 0;
+}
+.km-experiment .ke-exposures {
+    margin-bottom: .55rem;
+    font-weight: 600;
+}
+.km-experiment .ke-metrics td {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.km-experiment .ke-metrics small {
+    display: block;
+    color: #514d49;
+}
+@media (max-width: 900px) {
+    .km-experiment .ke-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

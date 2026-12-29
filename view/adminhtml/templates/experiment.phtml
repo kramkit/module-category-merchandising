@@ -1,0 +1,167 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$groups = ['control' => __('Control'), 'treatment' => __('Treatment')];
+$counts = [
+    'exposed' => __('Exposed shoppers'),
+    'clickers' => __('Product clickers'),
+    'cart_users' => __('Shoppers who added to cart'),
+    'buyers' => __('Buyers'),
+    'returned_buyers' => __('Buyers with a return')
+];
+$resultsLabel = __('Experiment results');
+$ratesLabel = __('Outcome rates and differences');
+$reviewLabel = __('The planned decision date and the return follow-up window have both passed.');
+$returnLimitLabel = __('Maximum acceptable increase in returns (percentage points)');
+?>
+<details class="km-experiment"
+         data-mage-init='{"KramKit_CategoryMerchandising/js/experiment":{}}'
+         data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/experiment')) ?>">
+    <summary><?= $escaper->escapeHtml(__('Measure a merchandising experiment')) ?></summary>
+    <div class="ke-content">
+        <p class="ke-help">
+            <?= $escaper->escapeHtml(__(
+                'Use unique shopper totals from an external source for one category and store view. Use matching '
+                . 'eligibility and attribution rules. Apply consent, deduplication and bot exclusions before entry.'
+            )) ?>
+            <?= $escaper->escapeHtml(__('The calculator uses the totals for this request only.')) ?>
+        </p>
+
+        <div class="ke-grid">
+            <form class="ke-card" method="post" autocomplete="off" data-ke="plan-form">
+                <h3><?= $escaper->escapeHtml(__('Plan a 50/50 holdout')) ?></h3>
+                <p class="ke-help">
+                    <?= $escaper->escapeHtml(__(
+                        'Use the expected purchase rate and the smallest lift you want to detect. The estimate uses '
+                        . '80% power and a two-sided 5% significance level and targets exposures per group.'
+                    )) ?>
+                </p>
+                <label class="ke-field">
+                    <span><?= $escaper->escapeHtml(__('Baseline purchase rate (%)')) ?></span>
+                    <input class="admin__control-text" name="baseline" type="number" inputmode="decimal"
+                           min="0.000001" max="99.999999" step="0.000001" required>
+                </label>
+                <label class="ke-field">
+                    <span><?= $escaper->escapeHtml(__('Minimum detectable lift (percentage points)')) ?></span>
+                    <input class="admin__control-text" name="mde" type="number" inputmode="decimal"
+                           min="0.000001" max="99.999999" step="0.000001" required>
+                </label>
+                <button class="action-secondary" data-ke="plan-button" type="submit" disabled>
+                    <?= $escaper->escapeHtml(__('Estimate sample')) ?>
+                </button>
+                <p class="ke-notice" data-ke="plan-message" role="status"></p>
+                <div class="message message-error" data-ke="plan-error" role="alert" hidden></div>
+            </form>
+
+            <form class="ke-card" method="post" autocomplete="off" data-ke="analysis-form">
+                <h3><?= $escaper->escapeHtml(__('Compare observed results')) ?></h3>
+                <label class="ke-field">
+                    <span><?= $escaper->escapeHtml(__('Comparison design')) ?></span>
+                    <select class="admin__control-select" name="comparison" aria-describedby="ke-design-help">
+                        <option value="historical">
+                            <?= $escaper->escapeHtml(__('Historical or other comparison')) ?>
+                        </option>
+                        <option value="randomized">
+                            <?= $escaper->escapeHtml(__('Randomized concurrent 50/50 holdout')) ?>
+                        </option>
+                    </select>
+                </label>
+                <p class="ke-help" id="ke-design-help">
+                    <?= $escaper->escapeHtml(__(
+                        'Historical comparisons describe differences. Traffic mix, promotions, seasonality and '
+                        . 'other changes can bias those differences. For a holdout, assign each eligible shopper once '
+                        . 'and keep that assignment for the entire test.'
+                    )) ?>
+                </p>
+                <div class="ke-table-scroll">
+                    <table class="ke-counts" aria-label="<?= $escaper->escapeHtmlAttr(__('Unique shopper counts')) ?>">
+                        <thead>
+                            <tr>
+                                <th scope="col"><?= $escaper->escapeHtml(__('Unique shoppers')) ?></th>
+                                <?php foreach ($groups as $group): ?>
+                                    <th scope="col"><?= $escaper->escapeHtml($group) ?></th>
+                                <?php endforeach; ?>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($counts as $key => $label): ?>
+                                <tr>
+                                    <th scope="row"><?= $escaper->escapeHtml($label) ?></th>
+                                    <?php foreach ($groups as $group => $groupLabel): ?>
+                                        <?php $inputLabel = __('%1 · %2', $groupLabel, $label); ?>
+                                        <td>
+                                            <input class="admin__control-text" type="number" inputmode="numeric"
+                                                   name="<?= $escaper->escapeHtmlAttr($group . '_' . $key) ?>"
+                                                   aria-label="<?= $escaper->escapeHtmlAttr($inputLabel) ?>"
+                                                   min="0" max="1000000000" step="1" required>
+                                        </td>
+                                    <?php endforeach; ?>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+                <fieldset class="ke-guardrail" data-ke="holdout" hidden disabled>
+                    <legend><?= $escaper->escapeHtml(__('Holdout review')) ?></legend>
+                    <label class="ke-field">
+                        <span><?= $escaper->escapeHtml($returnLimitLabel) ?></span>
+                        <input class="admin__control-text" name="return_limit" type="number" inputmode="decimal"
+                               min="0" max="100" step="0.000001" required aria-describedby="ke-guardrail-help">
+                    </label>
+                    <p class="ke-help" id="ke-guardrail-help">
+                        <?= $escaper->escapeHtml(__(
+                            'Set this limit before launch. The guardrail compares buyers with a return per exposed '
+                            . 'shopper and can flag a reason to pause and review before the planned decision.'
+                        )) ?>
+                    </p>
+                    <label class="ke-check">
+                        <input type="checkbox" name="review_complete">
+                        <span><?= $escaper->escapeHtml($reviewLabel) ?></span>
+                    </label>
+                </fieldset>
+                <button class="action-primary" data-ke="analysis-button" type="submit" disabled>
+                    <?= $escaper->escapeHtml(__('Compare groups')) ?>
+                </button>
+                <p class="ke-notice" data-ke="analysis-message" role="status"></p>
+                <div class="message message-error" data-ke="analysis-error" role="alert" hidden></div>
+            </form>
+        </div>
+        <section class="ke-card ke-results" data-ke="results"
+                 aria-label="<?= $escaper->escapeHtmlAttr($resultsLabel) ?>" hidden>
+            <div class="ke-result-heading">
+                <h3 data-ke="outcome"></h3>
+                <button class="action-secondary" data-ke="export" type="button">
+                    <?= $escaper->escapeHtml(__('Download results CSV')) ?>
+                </button>
+            </div>
+            <p class="ke-help" data-ke="outcome-detail"></p>
+            <p class="ke-exposures" data-ke="exposures"></p>
+            <div class="ke-diagnostics" data-ke="diagnostics" hidden>
+                <p class="ke-help" data-ke="balance"></p>
+                <p class="ke-help" data-ke="guardrail"></p>
+            </div>
+            <div class="ke-table-scroll">
+                <table class="ke-metrics" aria-label="<?= $escaper->escapeHtmlAttr($ratesLabel) ?>">
+                    <thead>
+                        <tr>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Outcome and denominator')) ?></th>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Control')) ?></th>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Treatment')) ?></th>
+                            <th scope="col"><?= $escaper->escapeHtml(__('Difference (pp)')) ?></th>
+                            <th scope="col" data-ke="interval-header" hidden>
+                                <?= $escaper->escapeHtml(__('95% interval (pp)')) ?>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody data-ke="rows"></tbody>
+                </table>
+            </div>
+            <p class="ke-help ke-method" data-ke="method" hidden>
+                <?= $escaper->escapeHtml(__(
+                    'Purchase and return intervals assume independent shoppers and a single planned analysis. '
+                    . 'Interim return alerts are a safety check. The other rates are descriptive.'
+                )) ?>
+            </p>
+        </section>
+    </div>
+</details>

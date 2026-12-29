@@ -1,0 +1,162 @@
+<?php
+/** @var \KramKit\CategoryMerchandising\Block\Adminhtml\Board $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<section class="kk-merch"
+         data-mage-init='{"KramKit_CategoryMerchandising/js/board":{},"KramKit_CategoryMerchandising/js/categories":{}}'
+         data-categories="<?= $escaper->escapeUrl($block->getUrl('*/*/categories')) ?>"
+         data-draft="<?= $escaper->escapeUrl($block->getUrl('*/*/draft')) ?>"
+         data-preview="<?= $escaper->escapeUrl($block->getUrl('*/*/preview')) ?>"
+         data-publish="<?= $escaper->escapeUrl($block->getUrl('*/*/publish')) ?>">
+    <div class="km-selector">
+        <div data-role="category-picker"></div>
+        <form class="km-bar" data-role="open">
+            <label><?= $escaper->escapeHtml(__('Preview store view')) ?>
+                <select class="admin__control-select" data-role="store" required>
+                    <?php foreach ($block->getStoreViews() as $view): ?>
+                        <option value="<?= (int)$view->getId() ?>">
+                            <?= $escaper->escapeHtml($view->getName() . ' (' . $view->getCode() . ')') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label><?= $escaper->escapeHtml(__('Category ID')) ?>
+                <input class="admin__control-text" data-role="category" inputmode="numeric"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Enter an ID')) ?>"
+                       required pattern="[1-9][0-9]*">
+            </label>
+            <button class="action-default" type="submit"><?= $escaper->escapeHtml(__('Load category')) ?></button>
+        </form>
+    </div>
+    <p class="km-detail"><?= $escaper->escapeHtml(__('Load up to 500 direct products in the visual editor.')) ?></p>
+    <?php if ($block->canReadOperations()): ?>
+        <?= $block->getChildHtml('operations') ?>
+    <?php endif; ?>
+    <?= $block->getChildHtml('bulk') ?>
+    <?php if ($block->canViewAudits()): ?>
+        <?= $block->getChildHtml('audits') ?>
+    <?php endif; ?>
+    <?= $block->getChildHtml('experiment') ?>
+    <div role="alert" data-role="error" class="message message-error" hidden></div>
+    <div role="status" data-role="notice" class="message message-notice" hidden></div>
+    <div data-role="board" hidden>
+        <div class="km-heading">
+            <div>
+                <h2 data-role="title"></h2>
+                <div data-role="summary" aria-live="polite"></div>
+            </div>
+            <?php if ($block->canPublish()): ?>
+                <button type="button" class="action-primary" data-role="publish" disabled>
+                    <?= $escaper->escapeHtml(__('Publish order')) ?>
+                </button>
+            <?php else: ?>
+                <strong><?= $escaper->escapeHtml(__('Preview only')) ?></strong>
+            <?php endif; ?>
+        </div>
+        <?= $block->getChildHtml('campaigns') ?>
+        <?= $block->getChildHtml('rules') ?>
+        <div class="km-scope">
+            <strong><?= $escaper->escapeHtml(__('Publishing changes positions across all store views.')) ?></strong>
+            <?= $escaper->escapeHtml(__('The editor shows direct assignments.')) ?>
+            <?= $escaper->escapeHtml(__('Filters and sorting can change what shoppers see.')) ?>
+            <?= $escaper->escapeHtml(__('Availability uses the latest stock index for this website.')) ?>
+            <div data-role="caution"></div>
+        </div>
+        <?php if ($block->canEditDrafts()): ?>
+            <section class="km-drafts" data-role="draft-panel">
+                <div class="km-draft-row">
+                    <label><?= $escaper->escapeHtml(__('Saved drafts')) ?>
+                        <select class="admin__control-select" data-role="choices"></select>
+                    </label>
+                    <button type="button" data-role="open-draft"><?= $escaper->escapeHtml(__('Open draft')) ?></button>
+                    <label><?= $escaper->escapeHtml(__('Draft name')) ?>
+                        <input type="text" class="admin__control-text" data-role="draft-title" maxlength="120">
+                    </label>
+                    <label class="km-note"><?= $escaper->escapeHtml(__('Operator note')) ?>
+                        <textarea data-role="draft-note" rows="1" maxlength="1000"></textarea>
+                    </label>
+                    <button type="button" data-role="save-draft"><?= $escaper->escapeHtml(__('Save draft')) ?></button>
+                    <button type="button" data-role="copy-draft" hidden>
+                        <?= $escaper->escapeHtml(__('Save a copy')) ?>
+                    </button>
+                </div>
+                <div class="km-version-row" data-role="versions" hidden>
+                    <span data-role="draft-meta"></span>
+                    <button type="button" data-role="previous">
+                        <?= $escaper->escapeHtml(__('Previous version')) ?>
+                    </button>
+                    <button type="button" data-role="latest-draft">
+                        <?= $escaper->escapeHtml(__('Latest version')) ?>
+                    </button>
+                    <button type="button" data-role="detach"><?= $escaper->escapeHtml(__('Close draft')) ?></button>
+                </div>
+                <div class="km-risk" data-role="draft-conflict" role="status"></div>
+                <details data-role="saved-order" hidden>
+                    <summary><?= $escaper->escapeHtml(__('Compare saved assignments with this preview')) ?></summary>
+                    <div data-role="snapshot" class="km-snapshot"></div>
+                </details>
+            </section>
+        <?php endif; ?>
+        <div class="km-bar">
+            <label><?= $escaper->escapeHtml(__('Order unpinned products by')) ?>
+                <select class="admin__control-select" data-role="strategy">
+                    <option value="current"><?= $escaper->escapeHtml(__('Current position')) ?></option>
+                    <option value="newest"><?= $escaper->escapeHtml(__('Newest first')) ?></option>
+                    <option value="name"><?= $escaper->escapeHtml(__('Product name')) ?></option>
+                    <?php if ($block->canRankBySales()): ?>
+                        <option value="units"><?= $escaper->escapeHtml(__('Net units sold · 30 days')) ?></option>
+                        <option value="revenue"><?= $escaper->escapeHtml(__('Net sales · 30 days')) ?></option>
+                    <?php endif; ?>
+                </select>
+            </label>
+            <label class="km-check">
+                <input type="checkbox" data-role="available">
+                <?= $escaper->escapeHtml(__('Available first')) ?>
+            </label>
+            <button type="button" data-role="reset"><?= $escaper->escapeHtml(__('Reset preview')) ?></button>
+            <label class="km-search"><?= $escaper->escapeHtml(__('Find by name or SKU')) ?>
+                <input class="admin__control-text" type="search" data-role="find">
+            </label>
+        </div>
+        <?php if ($block->canRankBySales()): ?>
+            <div class="km-sales-scope" data-role="sales-scope" hidden>
+                <strong data-role="sales-period"></strong>
+                <div><?= $escaper->escapeHtml(__(
+                    'Sales use orders placed in the selected view during the last 30 complete store days.'
+                )) ?></div>
+                <div><?= $escaper->escapeHtml(__(
+                    'Ties keep their current order. Choose another sort to schedule a campaign.'
+                )) ?></div>
+            </div>
+        <?php endif; ?>
+        <div class="km-history">
+            <span data-role="latest"></span>
+            <button type="button" class="action-tertiary" data-role="restore" hidden>
+                <?= $escaper->escapeHtml(__('Preview previous order')) ?>
+            </button>
+        </div>
+        <section class="km-review" data-role="review">
+            <h3><?= $escaper->escapeHtml(__('Guest listing · First 12 products')) ?></h3>
+            <p><?= $escaper->escapeHtml(__('Compare native results and projected positions across store views.')) ?></p>
+            <div class="km-history">
+                <button type="button" data-role="refresh-listing">
+                    <?= $escaper->escapeHtml(__('Refresh listings')) ?>
+                </button>
+                <span data-role="listing-age" role="status"></span>
+            </div>
+            <div data-role="views" class="km-views"></div>
+            <div data-role="comparison"></div>
+            <div data-role="review-status" role="status"></div>
+        </section>
+        <p data-role="hint">
+            <?= $escaper->escapeHtml(__('Drag to a slot or enter a number and choose Pin.')) ?>
+            <?= $escaper->escapeHtml(__('Pins override sorting for this publication.')) ?>
+        </p>
+        <p>
+            <?= $escaper->escapeHtml(__('Use the move buttons or press Alt + Up or Alt + Down on a product.')) ?>
+        </p>
+        <div data-role="view-controls"></div>
+        <div data-role="grid" class="km-grid"></div>
+        <p data-role="empty" hidden><?= $escaper->escapeHtml(__('No matching products.')) ?></p>
+    </div>
+</section>

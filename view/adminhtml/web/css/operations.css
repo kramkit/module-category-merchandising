@@ -1,0 +1,49 @@
+.kk-merch .km-operations {
+    margin: 1.4rem 0;
+    border: 1px solid #b9c9c6;
+    border-radius: 3px;
+    background: #fff;
+}
+.km-operations > summary {
+    padding: 1.1rem 1.5rem;
+    background: #f0f6f4;
+    color: #234b45;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.km-operations[open] > summary { border-bottom: 1px solid #b9c9c6; }
+.km-operations .ko-content { padding: 1.2rem 1.5rem 1.5rem; }
+.km-operations .ko-help,
+.km-operations .ko-meta,
+.km-operations .ko-counts { color: #514d49; font-size: 1.3rem; line-height: 1.5; }
+.km-operations .ko-help { max-width: 95ch; margin: 0 0 .75rem; }
+.km-operations .ko-toolbar,
+.km-operations .ko-toolbar label,
+.km-operations .ko-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.km-operations .ko-toolbar { margin: 1rem 0 .8rem; }
+.km-operations .ko-scope { margin: 0; font-weight: 600; }
+.km-operations .ko-counts { margin: .4rem 0; }
+.km-operations .ko-status { margin: .6rem 0; color: #285a5e; }
+.km-operations .ko-items { list-style: none; margin: 0; padding: 0; }
+.km-operations .ko-item { border-top: 1px solid #d2dcd9; margin: 0; padding: 1rem; overflow-wrap: anywhere; }
+.km-operations .ko-item:last-child { border-bottom: 1px solid #d2dcd9; }
+.km-operations .ko-item p { margin: .4rem 0 0; }
+.km-operations .ko-state { background: #edf2f0; color: #254d44; padding: .2rem .6rem; font-size: 1.2rem; font-weight: 600; border-radius: 2px; }
+.km-operations .ko-state[data-state="blocked"],
+.km-operations .ko-state[data-state="failed"] { background: #fae8e6; color: #8d221a; }
+.km-operations .ko-state[data-state="attention"],
+.km-operations .ko-state[data-state="review"],
+.km-operations .ko-state[data-state="waiting"] { background: #fff0dc; color: #6d320a; }
+.km-operations .ko-category { margin-inline-start: auto; color: #136169; }
+.km-operations .ko-more { margin-top: 1rem; }
+.km-operations .ko-footnote { margin-top: 1rem; margin-bottom: 0; }
+.km-operations summary:focus-visible,
+.km-operations button:focus-visible,
+.km-operations a:focus-visible,
+.km-operations .ko-status:focus-visible { outline: 2px solid #136169; outline-offset: 3px; }
+@media (max-width: 640px) {
+    .km-operations .ko-category { margin-inline-start: 0; }
+    .km-operations .ko-toolbar { align-items: stretch; flex-direction: column; }
+    .km-operations .ko-toolbar select { max-width: 100%; }
+}

@@ -1,0 +1,99 @@
+.kk-merch .km-view-modes,
+.kk-merch .km-move-controls,
+.kk-merch .km-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+}
+
+.kk-merch .km-pager {
+    margin: 1.2rem 0;
+    gap: .8rem;
+}
+
+.kk-merch .km-pager[hidden] {
+    display: none;
+}
+
+.kk-merch .km-pager label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.kk-merch .km-pager select {
+    width: auto;
+}
+
+.kk-merch .km-page-count {
+    color: #494949;
+}
+
+.kk-merch .km-view-modes {
+    margin: 1.2rem 0;
+}
+
+.kk-merch .km-view-modes button[aria-pressed="true"] {
+    background: #126a72;
+    border-color: #126a72;
+    color: #fff;
+}
+
+.kk-merch .km-move-controls button[aria-disabled="true"] {
+    color: #686868;
+    background: #f3f3f3;
+    cursor: not-allowed;
+}
+
+.kk-merch .km-control-message {
+    padding: 1rem;
+    border-left: 4px solid #cf650c;
+    background: #fff6e6;
+    color: #54320b;
+}
+
+.kk-merch .km-grid.km-compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .6rem;
+}
+
+.kk-merch .km-compact .km-card {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1.2rem;
+    padding: .8rem 1.2rem;
+}
+
+.kk-merch .km-compact .km-rank {
+    gap: .6rem;
+}
+
+.kk-merch .km-compact .km-image,
+.kk-merch .km-compact .km-image img {
+    width: 4.8rem;
+    height: 4.8rem;
+}
+
+.kk-merch .km-compact .km-card h3 {
+    margin: 0;
+}
+
+.kk-merch .km-compact .km-actions {
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.kk-merch .km-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

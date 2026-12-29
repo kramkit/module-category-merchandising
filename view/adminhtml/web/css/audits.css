@@ -1,0 +1,136 @@
+.kk-merch .km-audits {
+    margin: 1.4rem 0;
+    border: 1px solid #cbc6c0;
+    border-radius: 3px;
+    background: #fff;
+}
+.km-audits > summary {
+    padding: 1.1rem 1.5rem;
+    background: #f8f7f5;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.km-audits[open] > summary {
+    border-bottom: 1px solid #cbc6c0;
+}
+.km-audits summary:focus-visible,
+.km-audits .ka-status:focus-visible {
+    outline: 2px solid #136169;
+    outline-offset: 2px;
+}
+.km-audits .ka-content {
+    padding: 1.2rem 1.5rem 1.5rem;
+}
+.km-audits .ka-help,
+.km-audits .ka-counts {
+    color: #514d49;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+.km-audits .ka-help {
+    max-width: 90ch;
+    margin: 0 0 .65rem;
+}
+.km-audits .ka-toolbar,
+.km-audits .ka-heading,
+.km-audits .ka-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1.1rem;
+}
+.km-audits .ka-toolbar {
+    margin: 1.15rem 0 .8rem;
+}
+.km-audits .ka-scope,
+.km-audits .ka-status {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.3rem;
+}
+.km-audits .ka-scope {
+    font-weight: 600;
+}
+.km-audits .ka-status {
+    color: #285a5e;
+}
+.km-audits .message,
+.km-audits .ka-status:not(:empty) {
+    margin-top: .55rem;
+}
+.km-audits .ka-checks,
+.km-audits .ka-view-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.km-audits .ka-checks:not(:empty),
+.km-audits .ka-more {
+    margin-top: .9rem;
+}
+.km-audits .ka-check {
+    margin: 0;
+    padding: .9rem 1.1rem;
+    border-top: 1px solid #d9d3cc;
+    overflow-wrap: anywhere;
+}
+.km-audits .ka-check:last-child {
+    border-bottom: 1px solid #d9d3cc;
+}
+.km-audits .ka-check p {
+    margin: .3rem 0 0;
+}
+.km-audits .ka-heading time {
+    color: #514d49;
+    font-size: 1.3rem;
+}
+.km-audits .ka-state {
+    padding: .2rem .6rem;
+    border-radius: 2px;
+    background: #f0eeeb;
+    color: #39332e;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.km-audits .ka-state[data-state="passed"] {
+    background: #e7f4ef;
+    color: #1f5444;
+}
+.km-audits .ka-state[data-state="waiting"],
+.km-audits .ka-state[data-state="review"] {
+    background: #fff0dc;
+    color: #6d320a;
+}
+.km-audits .ka-state[data-state="failed"] {
+    background: #fae8e6;
+    color: #8d221a;
+}
+.km-audits .ka-views,
+.km-audits .ka-recheck {
+    margin-top: .65rem;
+}
+.km-audits .ka-views > summary {
+    cursor: pointer;
+    color: #136169;
+    font-weight: 600;
+}
+.km-audits .ka-view-list {
+    margin-top: .6rem;
+    border-inline-start: 2px solid #cbc6c0;
+}
+.km-audits .ka-view-list > li {
+    margin: 0;
+    padding: .55rem .85rem;
+    background: #f8f7f5;
+}
+.km-audits .ka-view-list > li + li {
+    border-top: 1px solid #d9d3cc;
+}
+.km-audits .ka-view-list .ka-counts {
+    display: block;
+}
+.km-audits button[aria-disabled="true"] {
+    opacity: .55;
+    cursor: default;
+}

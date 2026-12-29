@@ -1,0 +1,140 @@
+.kk-merch .km-selector,
+.kk-merch .km-draft-row,
+.kk-merch .km-version-row,
+.kk-merch .km-views {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+.kk-merch .km-selector {
+    align-items: flex-start;
+    padding-bottom: 1rem;
+}
+.kk-merch .kk-category-picker {
+    flex: 1 1 34rem;
+    position: relative;
+    margin: 0;
+}
+.kk-merch .kk-category-panel {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+}
+.kk-merch .km-selector .km-bar {
+    padding: 0;
+    border: 0;
+}
+.kk-merch .km-drafts {
+    margin-top: 1.6rem;
+    padding: 1.6rem;
+    background: #f3f6f6;
+    border-left: 4px solid #126a72;
+}
+.kk-merch .km-draft-row select {
+    max-width: min(30rem, 100%);
+}
+.kk-merch .km-note {
+    flex: 1 1 20rem;
+}
+.kk-merch .km-note textarea {
+    min-height: 3.4rem;
+    padding: .7rem;
+    resize: vertical;
+}
+.kk-merch .km-version-row {
+    align-items: center;
+    margin: 1.2rem 0;
+}
+.kk-merch [data-role="draft-conflict"]:not(:empty) {
+    margin: 1rem 0;
+}
+.kk-merch summary {
+    color: #125a62;
+    cursor: pointer;
+    font-weight: 600;
+    padding: .6rem 0;
+}
+.kk-merch .km-snapshot,
+.kk-merch .km-review details {
+    max-height: 18rem;
+    overflow: auto;
+    line-height: 1.6;
+}
+.kk-merch .km-review {
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.6rem;
+    border: 1px solid #c5d1d2;
+}
+.kk-merch .km-review h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.8rem;
+}
+.kk-merch .km-views {
+    gap: .6rem;
+    margin: 1.2rem 0;
+}
+.kk-merch .km-views [aria-pressed="true"] {
+    background: #125a62;
+    color: white;
+    border-color: #125a62;
+}
+.kk-merch .km-context {
+    font-weight: 600;
+}
+.kk-merch .km-warnings {
+    padding-left: 2rem;
+    color: #8a3700;
+}
+.kk-merch .km-table-scroll {
+    overflow: auto;
+    max-height: 26rem;
+    margin: 1.2rem 0;
+    border: 1px solid #dae3e4;
+}
+.kk-merch .km-pair {
+    width: 100%;
+    table-layout: fixed;
+    text-align: left;
+}
+.kk-merch .km-pair thead {
+    position: sticky;
+    top: 0;
+    background: #e8eeee;
+}
+.kk-merch .km-pair td,
+.kk-merch .km-pair th {
+    padding: .8rem 1rem;
+    border-bottom: 1px solid #e1e6e7;
+    overflow-wrap: anywhere;
+}
+.kk-merch .km-pair th:first-child {
+    width: 6rem;
+}
+.kk-merch .km-pair small,
+.kk-merch .km-badge {
+    display: inline-block;
+    margin-left: 1rem;
+    color: #485961;
+}
+.kk-merch .km-badge {
+    color: #125a62;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.kk-merch .km-moved {
+    background: #e8f7f0;
+}
+.kk-merch .km-confirm {
+    margin: 1rem 0;
+    padding: .8rem 1rem;
+    background: #fff6e6;
+}
+.kk-merch [data-role="review-status"] {
+    color: #45585b;
+    font-weight: 600;
+}
+.kk-merch :focus-visible {
+    outline: 2px solid #126a72;
+    outline-offset: 3px;
+}
