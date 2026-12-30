@@ -1,7 +1,8 @@
 # Change history
 
-## 1.0.0 · 29 December 2026
+## 1.0.0-rc.1 · 2026-12-30
 
+- Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.
 - Rank visual category orders by net invoiced units or net merchandise sales from the last 30 complete store days. Show the cohort, currency and per-product contributions to authorized reviewers.
 - Plan a two-group experiment, inspect purchase and return uncertainty, distinguish historical comparisons and export aggregate results. No tracking code is installed.
 - Monitor outstanding CSV jobs and current audit issues across categories in a store. Open one category in a new tab without changing a work in progress.
