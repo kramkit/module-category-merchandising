@@ -1,8 +1,10 @@
 # KramKit Category Merchandising
 
+**Release candidate 1.0.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
+
 Arrange products, rank by recent sales, schedule campaigns and check imported orders from Magento Admin. Review changes against the guest listing for each affected store view. Publication uses Magento's existing category links and positions. The module adds no shopper-side scripts or per-request ranking service.
 
-**1.0.0** is a local distribution for Magento Open Source. The release checks cover Magento Open Source 2.4.9 with PHP 8.4 and 8.5, MySQL 8.4, OpenSearch, Magento Inventory Management and the standard category index. See [Deployment and recovery](docs/Deployment.md) for the tested combinations and limits. No public package or live deployment is required to evaluate this archive.
+**1.0.0-rc.1** is a local distribution for Magento Open Source. The release checks cover Magento Open Source 2.4.9 with PHP 8.4 and 8.5, MySQL 8.4, OpenSearch, Magento Inventory Management and the standard category index. See [Deployment and recovery](docs/Deployment.md) for the tested combinations and limits. No public package or live deployment is required to evaluate this archive.
 
 ## Installation
 
