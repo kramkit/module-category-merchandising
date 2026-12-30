@@ -1,5 +1,11 @@
 # Change history
 
+## 1.0.0 · 2026-12-30
+
+- Accept the verified Magento Inventory Sales API 1.2.5 contract used by the Magento Open Source 2.4.8-p5 Composer profile.
+- Confirm the package installs through Composer and passes platform requirements and module registration on that profile with the Adobe-maintained JWT package.
+- Publish the reviewed visual ordering, commercial ranking, campaign and bulk audit features described in the release candidate. Review the deployment guide and recompile dependencies when upgrading.
+
 ## 1.0.0-rc.1 · 2026-12-30
 
 - Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.

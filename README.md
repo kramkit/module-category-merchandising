@@ -1,14 +1,20 @@
 # KramKit Category Merchandising
 
-**Release candidate 1.0.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
+**Release 1.0.0.** The reviewed Composer profile uses Magento Open Source 2.4.8-p5, Inventory Sales API 1.2.5 and Adobe’s maintained JWT package `magento/magento-jwt-framework:2.0.3`. Verify your platform dependency lock with security checks enabled and apply the applicable Adobe security patches before use.
 
 Arrange products, rank by recent sales, schedule campaigns and check imported orders from Magento Admin. Review changes against the guest listing for each affected store view. Publication uses Magento's existing category links and positions. The module adds no shopper-side scripts or per-request ranking service.
 
-**1.0.0-rc.1** is a local distribution for Magento Open Source. The release checks cover Magento Open Source 2.4.9 with PHP 8.4 and 8.5, MySQL 8.4, OpenSearch, Magento Inventory Management and the standard category index. See [Deployment and recovery](docs/Deployment.md) for the tested combinations and limits. No public package or live deployment is required to evaluate this archive.
+Earlier application checks on Magento Open Source 2.4.9 used PHP 8.4 and 8.5, MySQL 8.4, OpenSearch, Magento Inventory Management and the standard category index. See [Deployment and recovery](docs/Deployment.md) for those tested combinations and limits.
 
 ## Installation
 
-The package is named `kramkit/module-category-merchandising`. Copy the contents of this directory into `app/code/KramKit/CategoryMerchandising` in a test installation that satisfies the [Composer manifest](composer.json). Use the Magento filesystem owner and the deployment procedure appropriate to the environment.
+Use the Magento filesystem owner and start in a staging installation that satisfies the [Composer manifest](composer.json). For Composer installation, require the package from the Magento root. For an archive installation, extract the module to `app/code/KramKit/CategoryMerchandising`. Install a single copy.
+
+```sh
+composer require kramkit/module-category-merchandising:1.0.0
+```
+
+Then complete the Magento setup and deployment.
 
 ```sh
 bin/magento module:enable KramKit_CategoryMerchandising
