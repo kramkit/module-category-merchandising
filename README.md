@@ -1,5 +1,7 @@
 # KramKit Category Merchandising
 
+> [Guided demo](https://kramkit.com/extensions/category-merchandising/#demo) · [Screenshots](https://kramkit.com/extensions/category-merchandising/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/category-merchandising/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=category-merchandising)
+
 **Release 1.0.0.** The reviewed Composer profile uses Magento Open Source 2.4.8-p5, Inventory Sales API 1.2.5 and Adobe’s maintained JWT package `magento/magento-jwt-framework:2.0.3`. Verify your platform dependency lock with security checks enabled and apply the applicable Adobe security patches before use.
 
 Arrange products, rank by recent sales, schedule campaigns and check imported orders from Magento Admin. Review changes against the guest listing for each affected store view. Publication uses Magento's existing category links and positions. The module adds no shopper-side scripts or per-request ranking service.
